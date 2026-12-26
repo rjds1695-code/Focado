@@ -1,0 +1,8 @@
+<resources>
+  <style name="TemaFoco" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/fundo_preto</item>
+    <item name="android:statusBarColor">@color/fundo_preto</item>
+    <item name="android:navigationBarColor">@color/fundo_preto</item>
+    <item name="android:textColor">@color/texto_branco</item>
+  </style>
+</resources>

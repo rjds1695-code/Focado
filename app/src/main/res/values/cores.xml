@@ -1,0 +1,9 @@
+<resources>
+  <color name="fundo_preto">#0B0B0E</color>
+  <color name="cartao_preto">#16161D</color>
+  <color name="borda_escura">#2A2A35</color>
+  <color name="azul_destaque">#2563EB</color>
+  <color name="botao_lateral">#24242F</color>
+  <color name="texto_branco">#F5F5F7</color>
+  <color name="texto_suave">#9CA3AF</color>
+</resources>
