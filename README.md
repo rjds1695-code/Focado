@@ -1,2 +1,2 @@
-# Foco
+# Focado 
 Foco em tudo 
