@@ -150,77 +150,66 @@ public class MainActivity extends Activity {
         TextView sub = criarTexto("Entre com seu nome e e-mail para começar", 14f, COR_SUAVE, false);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = dp(4);
-        sub.setLayoutParams(subLp);
-        root.addView(sub);
-
-        LinearLayout card = criarCartao();
-        EditText campoNome = criarCampo("Seu nome", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-        campoNome.setText(prefs.getString("nome", ""));
-        EditText campoEmail = criarCampo("Seu e-mail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        card.addView(campoNome);
-        card.addView(campoEmail);
-
-        LinearLayout row = criarLinhaBotoes();
-        Button btnLimpar = criarBotao("Limpar", COR_SECUNDARIO, 0, 6);
-        Button btnEntrar = criarBotao("Entrar", COR_DESTAQUE, 6, 0);
-        row.addView(btnLimpar);
-        row.addView(btnEntrar);
-        card.addView(row);
-
-        btnLimpar.setOnClickListener(v -> {
-            campoNome.setText("");
-            campoEmail.setText("");
-        });
-
-        btnEntrar.setOnClickListener(v -> {
-            String nome = campoNome.getText().toString().trim();
-            String email = campoEmail.getText().toString().trim();
-            if (nome.isEmpty() || !email.contains("@") || !email.contains(".")) {
-                Toast.makeText(this, "Digite seu nome e um e-mail válido", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            prefs.edit().putString("nome", nome).putString("email", email).apply();
-            mostrarAppPrincipal("inicio");
-        });
-
-        root.addView(card);
-        setContentView(scroll);
-    }
-
-    private void mostrarAppPrincipal(String abaInicial) {
-        LinearLayout tela = new LinearLayout(this);
-        tela.setOrientation(LinearLayout.VERTICAL);
-        tela.setBackgroundColor(COR_FUNDO);
-
-        LinearLayout topo = new LinearLayout(this);
-        topo.setOrientation(LinearLayout.HORIZONTAL);
-        topo.setPadding(dp(12), dp(12), dp(12), dp(8));
-
-        Button btnAbaInicio = criarBotao("Início", COR_DESTAQUE, 0, 4);
-        Button btnAbaPerfil = criarBotao("Perfil", COR_SECUNDARIO, 4, 4);
-        Button btnAbaCreditos = criarBotao("Créditos", COR_SECUNDARIO, 4, 0);
-        topo.addView(btnAbaInicio);
-        topo.addView(btnAbaPerfil);
-        topo.addView(btnAbaCreditos);
-        tela.addView(topo);
-
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
-        scroll.setLayoutParams(scrollLp);
-
-        conteudo = new LinearLayout(this);
-        conteudo.setOrientation(LinearLayout.VERTICAL);
-        conteudo.setPadding(dp(16), dp(8), dp(16), dp(24));
-        scroll.addView(conteudo);
-        tela.addView(scroll);
-
-        View.OnClickListener atualizarAbas = v -> {
-            btnAbaInicio.setBackground(fundoArredondado(
-                    v == btnAbaInicio ? COR_DESTAQUE : COR_SECUNDARIO, 12, COR_BORDA));
 Use o código com cuidado.
+LinearLayout.LayoutParams.WRAP_CONTENT);
+subLp.topMargin = dp(4);
+sub.setLayoutParams(subLp);
+root.addView(sub);
+LinearLayout card = criarCartao();
+EditText campoNome = criarCampo("Seu nome", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+campoNome.setText(prefs.getString("nome", ""));
+EditText campoEmail = criarCampo("Seu e-mail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+card.addView(campoNome);
+card.addView(campoEmail);
+LinearLayout row = criarLinhaBotoes();
+Button btnLimpar = criarBotao("Limpar", COR_SECUNDARIO, 0, 6);
+Button btnEntrar = criarBotao("Entrar", COR_DESTAQUE, 6, 0);
+row.addView(btnLimpar);
+row.addView(btnEntrar);
+card.addView(row);
+btnLimpar.setOnClickListener(v -> {
+campoNome.setText("");
+campoEmail.setText("");
+});
+btnEntrar.setOnClickListener(v -> {
+String nome = campoNome.getText().toString().trim();
+String email = campoEmail.getText().toString().trim();
+if (nome.isEmpty() || !email.contains("@") || !email.contains(".")) {
+Toast.makeText(this, "Digite seu nome e um e-mail válido", Toast.LENGTH_SHORT).show();
+return;
+}
+prefs.edit().putString("nome", nome).putString("email", email).apply();
+mostrarAppPrincipal("inicio");
+});
+root.addView(card);
+setContentView(scroll);
+}
+private void mostrarAppPrincipal(String abaInicial) {
+LinearLayout tela = new LinearLayout(this);
+tela.setOrientation(LinearLayout.VERTICAL);
+tela.setBackgroundColor(COR_FUNDO);
+LinearLayout topo = new LinearLayout(this);
+topo.setOrientation(LinearLayout.HORIZONTAL);
+topo.setPadding(dp(12), dp(12), dp(12), dp(8));
+Button btnAbaInicio = criarBotao("Início", COR_DESTAQUE, 0, 4);
+Button btnAbaPerfil = criarBotao("Perfil", COR_SECUNDARIO, 4, 4);
+Button btnAbaCreditos = criarBotao("Créditos", COR_SECUNDARIO, 4, 0);
+topo.addView(btnAbaInicio);
+topo.addView(btnAbaPerfil);
+topo.addView(btnAbaCreditos);
+tela.addView(topo);
+ScrollView scroll = new ScrollView(this);
+LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+scroll.setLayoutParams(scrollLp);
+conteudo = new LinearLayout(this);
+conteudo.setOrientation(LinearLayout.VERTICAL);
+conteudo.setPadding(dp(16), dp(8), dp(16), dp(24));
+scroll.addView(conteudo);
+tela.addView(scroll);
+View.OnClickListener atualizarAbas = v -> {
+btnAbaInicio.setBackground(fundoArredondado(
+v == btnAbaInicio ? COR_DESTAQUE : COR_SECUNDARIO, 12, COR_BORDA));
 btnAbaPerfil.setBackground(fundoArredondado(
 v == btnAbaPerfil ? COR_DESTAQUE : COR_SECUNDARIO, 12, COR_BORDA));
 btnAbaCreditos.setBackground(fundoArredondado(
